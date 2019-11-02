@@ -43,6 +43,23 @@ ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:http ctsta
 ```
 
 ```bash
+# firewall-cmd --list-all 
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: ens160
+  sources: 
+  services: dhcpv6-client ssh
+  ports: 80/tcp
+  protocols: 
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+```
+
+```bash
 
 ```
 ## DVD
@@ -53,12 +70,20 @@ ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:http ctsta
 
 OS | type |install duration (till reboot in min)| resources | comments
 ---|------|-|-|-
-CentOS 7 | CentOS-7-x86_64-NetInstall-1908.iso | 30 | 1CPU / 2GB RAM | - 
-CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 15 | 1CPU / 2GB RAM | CPU full
-CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 14 | 4CPU / 2GB RAM | CPU 25% 
+CentOS 7 | CentOS-7-x86_64-NetInstall-1908.iso | 30 | 1CPU / 2GB RAM | ADSL 8 Mbit/s - Minimal 
+CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 15 | 1CPU / 2GB RAM | CPU full - GUI
+CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 14 | 4CPU / 2GB RAM | CPU 25% - GUI
 
-yum install net-tools
 
+- https://www.centos.org/keys/#centos-7-signing-key
+
+```bash
+yum -y install net-tools
+```
+
+```bash
+
+```
 
 # Install PXE
 
@@ -115,7 +140,7 @@ mkdir /var/lib/tftpboot/rhel7
 cp /mnt/images/pxeboot/vmlinuz /var/lib/tftpboot/rhel7/
 cp /mnt/images/pxeboot/initrd.img /var/lib/tftpboot/rhel7/
 mkdir /var/lib/tftpboot/pxelinux.cfg
-
+```
 
 
 ```vim
