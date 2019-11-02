@@ -1,0 +1,95 @@
+cf. https://www.virten.net/2016/11/usb-devices-as-vmfs-datastore-in-vsphere-esxi-6-5/
+
+```bash
+[root@localhost:~] date ; ls /dev/disks 
+Sun Nov  3 01:37:02 UTC 2019
+naa.6001405bf914a12d67ecd4db5d827ad3
+naa.6001405bf914a12d67ecd4db5d827ad3:1
+naa.6001405cc5bf794d026dd3c26db9f0df
+naa.6001405cc5bf794d026dd3c26db9f0df:1
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:1
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:2
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:3
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:5
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:6
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:7
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:8
+t10.ATA_____Crucial_CT275MX300SSD4__________________________1629134647CE:9
+t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000
+vml.01000000002020202020202020313632393133343634374345437275636961
+vml.01000000002020202020202020313632393133343634374345437275636961:1
+vml.01000000002020202020202020313632393133343634374345437275636961:2
+vml.01000000002020202020202020313632393133343634374345437275636961:3
+vml.01000000002020202020202020313632393133343634374345437275636961:5
+vml.01000000002020202020202020313632393133343634374345437275636961:6
+vml.01000000002020202020202020313632393133343634374345437275636961:7
+vml.01000000002020202020202020313632393133343634374345437275636961:8
+vml.01000000002020202020202020313632393133343634374345437275636961:9
+vml.0200000000300011234516400047656e657269
+vml.02000000006001405bf914a12d67ecd4db5d827ad3695343534920
+vml.02000000006001405bf914a12d67ecd4db5d827ad3695343534920:1
+vml.02000000006001405cc5bf794d026dd3c26db9f0df695343534920
+vml.02000000006001405cc5bf794d026dd3c26db9f0df695343534920:1
+```
+
+```bash
+[root@localhost:~] tail /var/log/vmkernel.log 
+2019-11-03T01:36:17.887Z cpu0:65585)ScsiDevice: 4369: Successfully registered device "t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000" from plugin "NMP" of type 0
+2019-11-03T01:36:17.887Z cpu0:65585)ScsiEvents: 300: EventSubsystem: Device Events, Event Mask: 180, Parameter: 0x43049bf7f560, Registered!
+2019-11-03T01:37:18.930Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.930Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.930Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.931Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.931Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.935Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.935Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+2019-11-03T01:37:18.936Z cpu3:67651)Vol3: 3091: Failed to get object 28 type 2 uuid 5966acee-dc5dd954-fc59-f44d30667ac1 FD 4 gen 1 :No connection
+```
+
+```bash
+[root@localhost:~] partedUtil mklabel /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000 gpt
+
+```
+
+```bash
+[root@localhost:~] partedUtil getptbl dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000
+gpt
+29185 255 63 468862128
+```
+
+```bash
+[root@localhost:~] partedUtil getptbl /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000
+gpt
+29185 255 63 468862128
+```
+
+```bash
+[root@localhost:~] eval expr $(partedUtil getptbl /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000 | tail -1 | awk 
+'{print $1 " \\* " $2 " \\* " $3}') - 1
+468857024
+```
+
+
+```bash
+[root@localhost:~] partedUtil setptbl /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000 gpt "1 2048 468857024 AA31E0
+2A400F11DB9590000C2911D1B8 0"
+gpt
+0 0 0 0
+1 2048 468857024 AA31E02A400F11DB9590000C2911D1B8 0
+```
+
+```bash
+[root@localhost:~] vmkfstools -C vmfs6 -S USB-Datastore /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1
+create fs deviceName:'/dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1', fsShortName:'vmfs6', fsName:'USB-Datastore'
+deviceFullPath:/dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1 deviceFile:t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1
+ATS on device /dev/disks/t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1: not supported
+.
+Checking if remote hosts are using this device as a valid file system. This may take a few seconds...
+Creating vmfs6 file system on "t10.USB3.0__0000000000000000000000000000000000A12345AFD000000000:1" with blockSize 1048576, unmapGranularity 1048576, unmapPriority default and volume label "USB-Datastore".
+Successfully created new volume: 5dbe375d-f9bae450-608d-f44d30667ac1
+```
+
+```bash
+
+```
