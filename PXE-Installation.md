@@ -1,0 +1,87 @@
+# Install Centos 7
+
+cf. https://www.if-not-true-then-false.com/2014/centos-7-netinstall-guide/
+
+## CentOS mirror
+- Activate Network
+- Use mirror : http://mirror.centos.org/centos/7.7.1908/os/x86_64/
+
+## Local mirror
+- https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/
+
+- 1CPU / 2GB RAM => 30 min install
+
+
+
+# Install PXE
+
+[PXE Setup on CentOS](https://wiki.centos.org/HowTos/PXE/PXE_Setup)
+
+```bash
+yum install -y tftp-server syslinux httpd xinetd dhcp*
+```
+
+```bash
+vi /etc/xinetd.d/tftp
+```
+ and change disable to 'no'
+
+```bash
+service xinetd restart
+```
+
+Copy needed files from syslinux to the tftpboot directory;
+
+```bash
+:mkdir /tftpboot/pxelinux.cfg
+```
+
+Create a base directory for images. Create directories for each CentOS release you are supporting;
+For each "Release" and "ARCH" Copy vmlinuz and initrd.img from /images/pxeboot/ directory on "disc 1" of that $Release/$ARCH to /tftpboot/images/centos/$ARCH/$RELEASE
+
+- Confgure /etc/dhcpd.conf
+- Restart DHCP server 
+
+[Setup simple or multilevel PXE Menus](https://wiki.centos.org/HowTos/PXE/PXE_Setup/Menus)
+
+```bash
+mount xx.iso /mnt
+mkdir /var/www/rhel7
+cp -var /mnt/* /var/www/rhel7/
+chmod -R 755 /var/www/rhel7/
+vi /etc/httpd/conf.d/pxe.conf
+```
+
+```vim
+Alias /rhel7 /var/www/rhel7/
+
+<Directory /var/www/rhel7/>
+Options Indexes FollowSymLinks
+Order Deny,Allow
+Allow from all
+</Directory>
+```
+
+```bash
+cp -a /usr/share/syslinux/* /var/lib/tftpboot
+mkdir /var/lib/tftpboot/rhel7
+cp /mnt/images/pxeboot/vmlinuz /var/lib/tftpboot/rhel7/
+cp /mnt/images/pxeboot/initrd.img /var/lib/tftpboot/rhel7/
+mkdir /var/lib/tftpboot/pxelinux.cfg
+
+
+
+```vim
+
+```
+
+```bash
+
+```
+
+
+
+
+
+
+
