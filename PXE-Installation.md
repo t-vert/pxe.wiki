@@ -1,16 +1,63 @@
-# Install Centos 7
+# Install CentOS 7/8
 
 cf. https://www.if-not-true-then-false.com/2014/centos-7-netinstall-guide/
 
 ## CentOS mirror
-- Activate Network
-- Use mirror : http://mirror.centos.org/centos/7.7.1908/os/x86_64/
+- Activate Network & HOSTNAME
+   - ON
+   - Host name
+- INSTALATION SOURCE : Use mirror : http://mirror.centos.org/centos/7.7.1908/os/x86_64/
 
 ## Local mirror
 - https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/
+WIP
 
-- 1CPU / 2GB RAM => 30 min install
+On mirror open firewall:
 
+```bash
+# iptables -L
+[...]
+Chain IN_public_allow (1 references)
+target     prot opt source               destination         
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:ssh ctstate NEW,UNTRACKED
+[...]
+
+```
+
+```bash
+# firewall-cmd --zone=public --add-port=80/tcp --permanent
+```
+
+```bash
+# firewall-cmd --reload
+```
+
+```bash
+# iptables -L
+[...]
+Chain IN_public_allow (1 references)
+target     prot opt source               destination         
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:ssh ctstate NEW,UNTRACKED
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:http ctstate NEW,UNTRACKED
+[...]
+```
+
+```bash
+
+```
+## DVD
+
+## Benchmark
+
+- 2 CPUs x Intel(R) Core(TM) i3-6100U CPU @ 2.30GHz
+
+OS | type |install duration (till reboot in min)| resources | comments
+---|------|-|-|-
+CentOS 7 | CentOS-7-x86_64-NetInstall-1908.iso | 30 | 1CPU / 2GB RAM | - 
+CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 15 | 1CPU / 2GB RAM | CPU full
+CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 14 | 4CPU / 2GB RAM | CPU 25% 
+
+yum install net-tools
 
 
 # Install PXE
