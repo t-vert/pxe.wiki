@@ -9,8 +9,31 @@ cf. https://www.if-not-true-then-false.com/2014/centos-7-netinstall-guide/
 - INSTALATION SOURCE : Use mirror : http://mirror.centos.org/centos/7.7.1908/os/x86_64/
 
 ## Local mirror
+
+### Create mirror
+cf. https://wiki.centos.org/HowTos/CreatePublicMirrors
+
+**RSYNC**
+- For your first mirror synchronization, you must use one of the external mirrors providing rsync access. You can find that list here: https://centos.org/download/mirrors/
+
+**COPY from DVD**
 - https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/
-WIP
+
+```bash
+# mount /dev/cdrom /mnt
+```
+
+```bash
+# mkdir -p /var/www/centos7/7.7.1908/os/x86_64/
+```
+
+```bash
+# rsync -avHPS /mnt/ /var/www/centos7/7.7.1908/os/x86_64/
+```
+
+
+
+**WIP**
 
 On mirror open firewall:
 
@@ -59,6 +82,19 @@ public (active)
   rich rules: 
 ```
 
+
+If a dir is unaccessible you may need to tweak your SE linux :
+
+```bash
+# tail -f /var/log/httpd/error_log
+[Sun Nov 03 16:42:28.463730 2019] [autoindex:error] [pid 11375] (13)Permission denied: [client 192.168.1.21:40664] AH01275: Can't open directory for index: /var/www/centos7/7.7.1908/os/x86_64/repodata/, referer: http://192.168.1.234/centos7/7.7.1908/os/x86_64/
+```
+
+```bash
+# setenforce 0
+
+```
+
 ```bash
 
 ```
@@ -71,6 +107,7 @@ public (active)
 OS | type |install duration (till reboot in min)| resources | comments
 ---|------|-|-|-
 CentOS 7 | CentOS-7-x86_64-NetInstall-1908.iso | 30 | 1CPU / 2GB RAM | ADSL 8 Mbit/s - Minimal 
+CentOS 7 | CentOS-7-x86_64-NetInstall-1908.iso | **5** | 2CPU / 2GB RAM | with **local** mirror - From `Begin Installation` to `Reboot`
 CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 15 | 1CPU / 2GB RAM | CPU full - GUI
 CentOS 8 | CentOS-8-x86_64-1905-dvd1.iso | 14 | 4CPU / 2GB RAM | CPU 25% - GUI
 
