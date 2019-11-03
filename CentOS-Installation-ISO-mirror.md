@@ -23,7 +23,17 @@ cf. https://wiki.centos.org/HowTos/CreatePublicMirrors
 - https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/
 
 ```bash
+# mkdir /mnt/media
+```
+
+```bash
 # mount /dev/cdrom /mnt/media
+```
+
+
+or
+```bash
+# mount -o loop /tmp/CentOS-7-x86_64-DVD-xxxx.iso /mnt/media
 ```
 
 ```bash
