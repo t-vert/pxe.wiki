@@ -144,6 +144,28 @@ mkdir /var/lib/tftpboot/pxelinux.cfg
 vi /var/lib/tftpboot/pxelinux.cfg/default
 ```
 
+`/var/lib/tftpboot/pxelinux.cfg/default` 
+```vim
+default menu.c32
+prompt 0
+timeout 300
+ontimeout 2
+
+menu title PXE Boot Menu
+label 1
+  menu label ^1 - Install CentOS 7 x64 with Local http Repo
+  kernel centos7/vmlinuz
+  append initrd=centos7/initrd.img showopts  method=http://192.168.1.234/centos/centos7/7.7.1908/os/x86_64/ devfs=nomount ks=http://192.168.1.234/kickstart/kickstart.conf 
+
+label 2
+  menu label ^2 - Boot from local media
+  localboot 0x80
+
+```
+
+
+
+
 ```bash
 yum -y install dnsmasq
 vi /etc/dnsmasq.conf
@@ -160,8 +182,37 @@ yum -y install dhcp
 vi /etc/dhcp/dhcpd.conf
 ```
 
+`/etc/dhcp/dhcpd.conf` 
+- `192.168.1.234` is the IP of the PXE server
+```vim
+#
+# DHCP Server Configuration file.
+#   see /usr/share/doc/dhcp*/dhcpd.conf.example
+#   see dhcpd.conf(5) man page
+#
+
+allow bootp;
+allow booting;
+max-lease-time 1200;
+default-lease-time 900;
+log-facility local7;
+
+option ip-forwarding    false;
+option mask-supplier    false;
+
+   subnet 192.168.1.0 netmask 255.255.255.0 {
+
+       option  routers   192.168.1.1;
+       option  domain-name-servers  127.0.0.1;
+       range 192.168.1.240 192.168.1.249;
+       next-server 192.168.1.234;
+       filename "pxelinux.0";
+   }
+
+```
 
 
+add service to the firewall
 ```bash
 firewall-cmd --add-service=dns --permanent
 firewall-cmd --add-service=dhcp --permanent
