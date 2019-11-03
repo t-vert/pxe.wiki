@@ -1,9 +1,13 @@
 # Pre-requisites
-- installation source is accessible from a [local repository/mirror](https://github.com/t-vert/pxe/wiki/_new#create-mirror)
-
+- installation source is accessible from: 
+  - a [local repository/mirror](https://github.com/t-vert/pxe/wiki/_new#create-mirror)
+  - [Chapter 5. Creating installation sources for Kickstart installations](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/performing_an_advanced_rhel_installation/creating-installation-sources-for-kickstart-installations_installing-rhel-as-an-experienced-user)
 # PXE server installation
 
 [PXE Setup on CentOS](https://wiki.centos.org/HowTos/PXE/PXE_Setup)
+- [Chapter 12. Preparing to install from the network using PXE](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/performing_an_advanced_rhel_installation/preparing-for-a-network-install_installing-rhel-as-an-experienced-user)
+- [RHEL7 - Chapter 23. Preparing for a Network Installation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/chap-installation-server-setup)
+- [CentOS - Installation Source on a Network](https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/)
 - https://www.golinuxcloud.com/configure-pxe-boot-server-centos-redhat-7-linux/
 
 
