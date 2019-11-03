@@ -20,7 +20,7 @@ cf. https://wiki.centos.org/HowTos/CreatePublicMirrors
 - https://docs.centos.org/en-US/centos/install-guide/Install_Source_Network/
 
 ```bash
-# mount /dev/cdrom /mnt
+# mount /dev/cdrom /mnt/media
 ```
 
 ```bash
@@ -28,9 +28,12 @@ cf. https://wiki.centos.org/HowTos/CreatePublicMirrors
 ```
 
 ```bash
-# rsync -avHPS /mnt/ /var/www/html/centos/centos7/7.7.1908/os/x86_64/
+# rsync -avHPS /mnt/media/ /var/www/html/centos/centos7/7.7.1908/os/x86_64/
 ```
 
+```bash
+# umount /mnt/media
+```
 
 
 **WIP**
@@ -112,64 +115,76 @@ yum -y install net-tools
 # Install PXE
 
 [PXE Setup on CentOS](https://wiki.centos.org/HowTos/PXE/PXE_Setup)
+- https://www.golinuxcloud.com/configure-pxe-boot-server-centos-redhat-7-linux/
+
 
 ```bash
 yum install -y tftp-server syslinux httpd xinetd dhcp*
 ```
 
 ```bash
-vi /etc/xinetd.d/tftp
+# sed -i '/disable/ s/yes/no/' /etc/xinetd.d/tftp
 ```
- and change disable to 'no'
 
 ```bash
-service xinetd restart
+# systemctl enable xinetd
+# systemctl start xinetd
 ```
 
 Copy needed files from syslinux to the tftpboot directory;
 
 ```bash
-:mkdir /tftpboot/pxelinux.cfg
+cp -r /usr/share/syslinux/* /var/lib/tftpboot
+mkdir /var/lib/tftpboot/centos7
+cp /var/www/html/centos/centos7/7.7.1908/os/x86_64/images/pxeboot/{initrd.img,vmlinuz} /var/lib/tftpboot/centos7
+mkdir /var/lib/tftpboot/pxelinux.cfg
 ```
 
-Create a base directory for images. Create directories for each CentOS release you are supporting;
-For each "Release" and "ARCH" Copy vmlinuz and initrd.img from /images/pxeboot/ directory on "disc 1" of that $Release/$ARCH to /tftpboot/images/centos/$ARCH/$RELEASE
+```bash
+vi /var/lib/tftpboot/pxelinux.cfg/default
+```
+
+```bash
+yum -y install dnsmasq
+vi /etc/dnsmasq.conf
+systemctl enable dnsmasq
+systemctl start dnsmasq
+```
+
 
 - Confgure /etc/dhcpd.conf
 - Restart DHCP server 
 
+```bash
+yum -y install dhcp
+vi /etc/dhcp/dhcpd.conf
+```
+
+
+
+```bash
+firewall-cmd --add-service=dns --permanent
+firewall-cmd --add-service=dhcp --permanent
+firewall-cmd --add-service=tftp --permanent
+firewall-cmd --reload
+```
+
+
 [Setup simple or multilevel PXE Menus](https://wiki.centos.org/HowTos/PXE/PXE_Setup/Menus)
 
 ```bash
-mount xx.iso /mnt
-mkdir /var/www/rhel7
-cp -var /mnt/* /var/www/rhel7/
-chmod -R 755 /var/www/rhel7/
-vi /etc/httpd/conf.d/pxe.conf
+
+
 ```
 
-```vim
-Alias /rhel7 /var/www/rhel7/
 
-<Directory /var/www/rhel7/>
-Options Indexes FollowSymLinks
-Order Deny,Allow
-Allow from all
-</Directory>
-```
 
 ```bash
-cp -a /usr/share/syslinux/* /var/lib/tftpboot
-mkdir /var/lib/tftpboot/rhel7
-cp /mnt/images/pxeboot/vmlinuz /var/lib/tftpboot/rhel7/
-cp /mnt/images/pxeboot/initrd.img /var/lib/tftpboot/rhel7/
-mkdir /var/lib/tftpboot/pxelinux.cfg
-```
-
-
-```vim
 
 ```
+
+
+
 
 ```bash
 
