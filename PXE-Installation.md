@@ -251,7 +251,8 @@ firewall-cmd --reload
 
 
 
-
+# Links
+[Setup a PXE Boot Server in RHEL/CentOS 7](https://ahmermansoor.blogspot.com/2018/10/setup-pxe-boot-server-in-rhel-centos-7.html)
 
 
 
