@@ -54,20 +54,9 @@ label 1
 
 label 2
   menu label ^2 - Boot from local media
-  localboot 0x80
+  localboot 0xffff
 
 ```
-
-
-
-
-```bash
-yum -y install dnsmasq
-vi /etc/dnsmasq.conf
-systemctl enable dnsmasq
-systemctl start dnsmasq
-```
-
 
 - Confgure /etc/dhcpd.conf
 - Restart DHCP server 
