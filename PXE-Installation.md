@@ -146,6 +146,8 @@ cp /var/www/html/centos/centos7/7.7.1908/os/x86_64/images/pxeboot/{initrd.img,vm
 mkdir /var/lib/tftpboot/pxelinux.cfg
 ```
 
+
+[Edit the Boot Menu](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/anaconda_customization_guide/sect-boot-menu-customization)
 ```bash
 vi /var/lib/tftpboot/pxelinux.cfg/default
 ```
