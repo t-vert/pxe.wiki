@@ -252,7 +252,8 @@ firewall-cmd --reload
 
 
 # Links
-[Setup a PXE Boot Server in RHEL/CentOS 7](https://ahmermansoor.blogspot.com/2018/10/setup-pxe-boot-server-in-rhel-centos-7.html)
-
+- [Setup a PXE Boot Server in RHEL/CentOS 7](https://ahmermansoor.blogspot.com/2018/10/setup-pxe-boot-server-in-rhel-centos-7.html)
+- [Preparing for a Network Installation](https://docs.centos.org/en-US/centos/install-guide/pxe-server/)
+- [Install PXE Boot server for automated install RHEL 8 and CentOS 8](https://www.osradar.com/install-pxe-boot-server-for-automated-install-rhel-8-and-centos-8/)
 
 
