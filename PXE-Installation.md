@@ -141,4 +141,8 @@ yum -y install net-tools
 - [Preparing for a Network Installation](https://docs.centos.org/en-US/centos/install-guide/pxe-server/)
 - [Install PXE Boot server for automated install RHEL 8 and CentOS 8](https://www.osradar.com/install-pxe-boot-server-for-automated-install-rhel-8-and-centos-8/)
 
+## Localboot
+- [The type specifies the local drive number to boot from; 0x00 is the primary floppy drive and 0x80 is the primary hard drive. ](https://wiki.syslinux.org/wiki/index.php?title=SYSLINUX)
+- {0x80 specifies the primary hard drive. The default 0xffff is decimal minus 1 and is supposed to automatically boot the first drive but only on newer BIOSes](https://forums.fedoraforum.org/showthread.php?190666-Can-not-boot-windows-xp-after-installing-fedora-9)
+
 
