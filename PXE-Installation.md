@@ -85,6 +85,12 @@ public (active)
   rich rules: 
 ```
 
+cf.
+- http://ask.xmodulo.com/open-port-firewall-centos-rhel.html
+- https://www.rootusers.com/how-to-open-a-port-in-centos-7-with-firewalld/
+- https://thelinuxcode.com/configure-firewall-centos-7/
+
+
 ```bash
 
 ```
