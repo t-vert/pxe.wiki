@@ -24,11 +24,11 @@ cf. https://wiki.centos.org/HowTos/CreatePublicMirrors
 ```
 
 ```bash
-# mkdir -p /var/www/centos7/7.7.1908/os/x86_64/
+# mkdir -p /var/www/html/centos/centos7/7.7.1908/os/x86_64/
 ```
 
 ```bash
-# rsync -avHPS /mnt/ /var/www/centos7/7.7.1908/os/x86_64/
+# rsync -avHPS /mnt/ /var/www/html/centos/centos7/7.7.1908/os/x86_64/
 ```
 
 
@@ -80,19 +80,6 @@ public (active)
   source-ports: 
   icmp-blocks: 
   rich rules: 
-```
-
-
-If a dir is unaccessible you may need to tweak your SE linux :
-
-```bash
-# tail -f /var/log/httpd/error_log
-[Sun Nov 03 16:42:28.463730 2019] [autoindex:error] [pid 11375] (13)Permission denied: [client 192.168.1.21:40664] AH01275: Can't open directory for index: /var/www/centos7/7.7.1908/os/x86_64/repodata/, referer: http://192.168.1.234/centos7/7.7.1908/os/x86_64/
-```
-
-```bash
-# setenforce 0
-
 ```
 
 ```bash
