@@ -87,7 +87,7 @@ option mask-supplier    false;
    subnet 192.168.1.0 netmask 255.255.255.0 {
 
        option  routers   192.168.1.1;
-       option  domain-name-servers  127.0.0.1;
+       option  domain-name-servers  192.168.1.1;
        range 192.168.1.240 192.168.1.249;
        next-server 192.168.1.234;
        filename "pxelinux.0";
