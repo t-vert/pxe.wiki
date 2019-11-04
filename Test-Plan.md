@@ -9,7 +9,7 @@
 ## ESXi
 
 ### enable nested virtualization
-`CPU` > `Virtualisation Matérielle` > `Exposer l'assistance matérielle à lavirtualisation au SE invité`
+`CPU` > `Virtualisation Matérielle` > `Exposer l'assistance matérielle à la virtualisation au SE invité`
 
 **Check**
 ```bash
@@ -20,9 +20,11 @@ flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36
 flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts nopl xtopology tsc_reliable nonstop_tsc eagerfpu pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow vnmi ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec arat
 ```
 
-### Mode Promiscuité
+### [Mode Promiscuité](https://www.virtuallyghetto.com/2013/11/why-is-promiscuous-mode-forged.html)
 `Mise en réseau` > <New port Group> > `Modifier les paramètres` > `Sécurité` > `Mode Promiscuité` > `Accepter`
 
+- https://kb.vmware.com/s/article/1004099
+- https://kb.vmware.com/s/article/1002934
 
 ## Package installation
 ```bash
