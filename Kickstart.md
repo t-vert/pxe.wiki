@@ -63,3 +63,4 @@ reboot
 - https://www.golinuxcloud.com/configure-pxe-boot-server-centos-redhat-7-linux/
 - https://github.com/pykickstart/pykickstart/blob/master/docs/kickstart-docs.rst#halt
 - [Kickstart: Automate PXE Client Installations](https://ahmermansoor.blogspot.com/2018/10/automate-pxe-client-installations-with-kickstart.html)
+- [RHCE Training Video-Kickstart and PXE](https://www.youtube.com/watch?v=Ege95Z42kBI)
