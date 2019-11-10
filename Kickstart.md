@@ -51,12 +51,21 @@ python3-pip
 
 %end
 
-# Reboot after installation
+%post
 pip3 install ansible
+%end
+
+
+# Reboot after installation
+
 reboot
 ```
 
 # Post-Install
+if ansible is not installed in `%post` section
+```
+pip3 install ansible --user
+```
 
 
 
