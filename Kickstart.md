@@ -46,14 +46,17 @@ autopart --type=plain --fstype=ext4
 @core
 chrony
 kexec-tools
+python3
+python3-pip
 
 %end
 
 # Reboot after installation
+pip3 install ansible
 reboot
-
-
 ```
+
+# Post-Install
 
 
 
