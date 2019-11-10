@@ -46,12 +46,12 @@ autopart --type=plain --fstype=ext4
 @core
 chrony
 kexec-tools
-python3
-python3-pip
+
 
 %end
 
 %post
+yum -y install python3 python3-pip
 pip3 install ansible
 %end
 
