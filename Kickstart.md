@@ -52,7 +52,6 @@ kexec-tools
 
 %post
 yum -y install python3 python3-pip
-pip3 install ansible
 %end
 
 
@@ -62,7 +61,7 @@ reboot
 ```
 
 # Post-Install
-if ansible is not installed in `%post` section
+for any user, install ansible
 ```
 pip3 install ansible --user
 ```
